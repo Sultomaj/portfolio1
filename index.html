@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sultan Abdul-Majeed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <span class="brand">sultan.abdul-majeed</span>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Computer vision &middot; Jeddah, Saudi Arabia</div>
+    <h1>Sultan Olawale Abdul-Majeed</h1>
+   <p class="lede">I build compact, deployable vision models for medical imaging and agriculture that remain dependable under <span class="det" data-label=>domain shift</span>.</p>
+    <dl class="facts">
+      <div><dt>Degree</dt><dd>B.Sc. Information Technology, King Abdulaziz University</dd></div>
+      <div><dt>Graduated</dt><dd>June 2026 &middot; CGPA 4.33 / 5.00</dd></div>
+      <div><dt>Focus</dt><dd>Lightweight architectures, robustness under domain shift</dd></div>
+      <div><dt>Domains</dt><dd>Medical imaging, crop and animal detection</dd></div>
+    </dl>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>Background</h2>
+      </div>
+      <div>
+        <p>A graduate of Information Technology from King Abdulaziz University (4.33/5.00 GPA).</p>
+        <p>My work focuses on reliable, efficient computer vision: designing compact models and practical safeguards that hold up under distribution shifts, class imbalance, and real-world deployment constraints across medical imaging and agricultural detection.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects</h2>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div style="padding-top: clamp(36px, 6vw, 72px)">
+        <div class="eyebrow">Contact</div>
+        <h2>Get in touch</h2>
+      </div>
+      <ul id="contact-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Sultan Olawale Abdul-Majeed</div>
+</footer>
+
+<script>
+/* ---------- EDIT HERE ---------- */
+
+// Contact links. Leave a value empty ("") to hide it.
+var CONFIG = {
+  email: "sultomaj@gmail.com",
+  github: "https://github.com/sultomaj",    
+  linkedin: "www.linkedin.com/in/sultan-abdul-majeed-34578b10a", 
+  scholar: "",   // Google Scholar profile URL
+  cv: ""         // link to your CV (PDF)
+};
+
+// Add a project by copying one block. "domain" drives the filter buttons.
+// links: [{ label: "Code", href: "https://..." }, { label: "Demo", href: "https://..." }]
+var PROJECTS = [
+  {
+    slug: "hand_gesture",
+    title: "Real-Time Hand Gesture Recognition",
+    domain: "Vision",
+    metric: "99%",
+    metricLabel: "mAP50",
+    summary: "YOLO11n detector with spatial ROI filtering, so only objects inside a defined region are predicted on. This stopped the model from reading the operator's head as a “rock” gesture.",
+    stack: ["YOLO11n", "Object detection", "ROI filtering"],
+    links: []
+  },
+  {
+    slug: "knee_oa",
+    title: "Knee Osteoarthritis Classifier",
+    domain: "Medical imaging",
+    metric: "80.37%",
+    metricLabel: "accuracy, 3 classes",
+    summary: "Three-class severity classifier for knee radiographs built on EfficientNet-V2-S.",
+    stack: ["EfficientNet-V2-S", "Classification", "Radiography"],
+    links: []
+  },
+  {
+    slug: "isic_lesion",
+    title: "Skin Lesion Classifier (ISIC)",
+    domain: "Medical imaging",
+    metric: "2×",
+    metricLabel: "melanoma recall",
+    summary: "Nine-class ResNet-50 classifier trained with a WeightedRandomSampler to counter class imbalance, which doubled melanoma recall. Validation accuracy 65.25%.",
+    stack: ["ResNet-50", "WeightedRandomSampler", "Class imbalance"],
+    links: []
+  },
+  {
+    slug: "crop_disease",
+    title: "Crop Disease Classifier",
+    domain: "Agriculture",
+    metric: "17",
+    metricLabel: "disease classes",
+    summary: "Vision Transformer (ViT-B/16) fine-tuned with layer-wise learning rate decay (LLRD) across 17 crop disease classes.",
+    stack: ["ViT-B/16", "LLRD", "Fine-tuning"],
+    links: []
+  },
+  {
+    slug: "animal_species",
+    title: "Animal Species Classifier",
+    domain: "Vision",
+    metric: "90",
+    metricLabel: "species",
+    summary: "Stacked ensemble of MobileNetV2 and EfficientNetB0 covering 90 species, deployed on Hugging Face Spaces. Training and metrics code is split into clean train.py and metrics.py modules.",
+    stack: ["MobileNetV2", "EfficientNetB0", "Ensemble", "Hugging Face Spaces"],
+    links: []
+  },
+  {
+    slug: "autoflow",
+    title: "AutoFlow: Robotic Process Automation Platform",
+    domain: "Systems",
+    metric: "CPIT-498",
+    metricLabel: "graduation project, KAU",
+    summary: "Full-stack RPA platform built with two teammates. As Automation and OCR Lead I wrote the job executor (context chaining, OCR, API actions, batch looping) and the Electron bot runner (exponential backoff, job guards, Python venv detection). Local LLM post-processing runs through LM Studio.",
+    stack: ["React Flow", "Flask", "Celery", "PostgreSQL", "Redis", "Electron"],
+    links: []
+  }
+];
+
+/* ---------- RENDER ---------- */
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+var grid = document.getElementById("grid");
+var filters = document.getElementById("filters");
+var active = "All";
+
+function renderGrid() {
+  grid.textContent = "";
+  var shown = PROJECTS.filter(function (p) { return active === "All" || p.domain === active; });
+  if (!shown.length) {
+    grid.appendChild(el("p", "empty-note", "No projects in this category yet."));
+    return;
+  }
+  shown.forEach(function (p) {
+    var card = el("article", "card");
+    card.appendChild(el("span", "slug", p.slug));
+    var m = el("div", "metric");
+    m.appendChild(el("strong", null, p.metric));
+    m.appendChild(el("span", null, p.metricLabel));
+    card.appendChild(m);
+    card.appendChild(el("h3", null, p.title));
+    card.appendChild(el("p", null, p.summary));
+    if (p.links && p.links.length) {
+      var l = el("div", "links");
+      p.links.forEach(function (x) {
+        var a = el("a", null, x.label);
+        a.href = x.href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        l.appendChild(a);
+      });
+      card.appendChild(l);
+    }
+    var s = el("div", "stack");
+    (p.stack || []).forEach(function (t) { s.appendChild(el("span", null, t)); });
+    card.appendChild(s);
+    grid.appendChild(card);
+  });
+}
+
+function renderFilters() {
+  var domains = ["All"];
+  PROJECTS.forEach(function (p) { if (domains.indexOf(p.domain) < 0) domains.push(p.domain); });
+  filters.textContent = "";
+  domains.forEach(function (d) {
+    var b = el("button", null, d);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(d === active));
+    b.addEventListener("click", function () {
+      active = d;
+      renderFilters();
+      renderGrid();
+    });
+    filters.appendChild(b);
+  });
+}
+
+function renderContact() {
+  var ul = document.getElementById("contact-list");
+  var entries = [
+    ["Email", CONFIG.email, "email"],
+    ["GitHub", CONFIG.github, "link"],
+    ["LinkedIn", CONFIG.linkedin, "link"],
+    ["Google Scholar", CONFIG.scholar, "link"],
+    ["CV", CONFIG.cv, "link"]
+  ].filter(function (e) { return e[1]; });
+
+  if (!entries.length) {
+    var li = el("li", "empty-note", "Add your email and profile links in CONFIG at the top of the script.");
+    ul.appendChild(li);
+    return;
+  }
+  entries.forEach(function (e) {
+    var li = el("li");
+    li.appendChild(el("span", "label", e[0]));
+    if (e[2] === "email") {
+      li.appendChild(el("span", null, e[1]));
+      var btn = el("button", null, "Copy");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); }
+        try {
+          navigator.clipboard.writeText(e[1]).then(done, function () { btn.textContent = "Select and copy"; });
+        } catch (err) { btn.textContent = "Select and copy"; }
+      });
+      li.appendChild(btn);
+    } else {
+      var a = el("a", null, e[1].replace(/^https?:\/\//, ""));
+      a.href = e[1];
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.appendChild(a);
+    }
+    ul.appendChild(li);
+  });
+}
+
+renderFilters();
+renderGrid();
+renderContact();
+</script>
+
+</body>
+</html>
